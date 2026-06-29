@@ -90,10 +90,13 @@ public class FloorModule : MonoBehaviour
         floorSlamSound.Play();
     }
 
+    // Suggestion: el 'private set { }' vacio no hace nada; usar una propiedad solo-lectura (=> rb) es mas claro.
     public Rigidbody RigidBody { get { return rb; } private set { } }
 
+    // Warning: GetComponent<BoxCollider>() dentro de un getter se ejecuta en cada acceso (varias veces por colocacion); cachear el BoxCollider en Awake.
     public Vector3 ColliderGlobalSize { get { return GetComponent<BoxCollider>().size * transform.localScale.y; } }
 
+    // Warning: idem
     public Vector3 ColliderGlobalExtents { get { return (GetComponent<BoxCollider>().size * transform.localScale.y) / 2; } }
 
     public bool IsFreeFalling { get { return isFreeFalling; } private set { } }

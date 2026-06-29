@@ -6,6 +6,7 @@ public class Tower : MonoBehaviour
 {
     public event Action<bool, float, float> OnAddedFloor;
 
+    // Suggestion: la velocidad de caida, masa y colores de los bloques deberian poder definirse ebn So (consigna S2). Hoy la config base de bloques no esta centralizada en SO, solo los parametros de nivel (LevelScriptable).
     [SerializeField] private List<FloorModule> floors = new List<FloorModule>();
     [SerializeField] private float perfectMarginX = 0.5f;
     [SerializeField] private float isAddableMarginX = 0.2f;
@@ -94,6 +95,7 @@ public class Tower : MonoBehaviour
         foreach (var floor in floors)
         {
             floor.SetFalling();
+            // Warning: GetComponent<Rigidbody>() repetido en varios metodos; FloorModule ya expone RigidBody, conviene usar esa propiedad cacheada y evitar GetComponent.
             floor.GetComponent<Rigidbody>().isKinematic = false;
             floor.OnFloorModuleCollision -= HandleFloorCollision;
         }

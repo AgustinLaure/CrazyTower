@@ -33,6 +33,7 @@ public class MainMenu : MonoBehaviour
         sfxVolumeSlider.value = GameManager.Instance.SfxVolume;
         musicVolumeSlider.value = GameManager.Instance.MusicVolume;
 
+        // Warning: registrar listeners en Awake en vez de Start.
         playButton.onClick.AddListener(HandlePlayPressed);
         settingsButton.onClick.AddListener(HandleSettingsPressed);
         creditsButton.onClick.AddListener(HandleCreditsPressed);

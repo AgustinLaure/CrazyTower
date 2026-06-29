@@ -5,6 +5,7 @@ public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoBehaviour
     private static T instance = null;
     [SerializeField] bool dontDestroyOnLoad = true;
 
+    // Suggestion: hay un bloque grande de codigo comentado abajo; conviene eliminarlo para no dejar codigo muerto. Ademas 'private set { }' es innecesario en una propiedad de solo lectura.
     public static T Instance
     {
         get { return instance; }

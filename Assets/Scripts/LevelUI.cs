@@ -53,6 +53,7 @@ public class LevelUI : MonoBehaviour
     private void Start()
     {
         levelTitleText.text = $"Level {GameManager.Instance.CurrentLevelIndex+1}";
+        // Warning: numero magico "2" como altura inicial; deberia derivarse de la altura real de la torre, no estar hardcodeado.
         hudTotalLandedText.text = $"Tower height: 2 / {maxTowerHeight.ToString("F0")}";
         hudScoreText.text = $"Score: 0";
 
@@ -157,6 +158,7 @@ public class LevelUI : MonoBehaviour
         GameManager.Instance.ResetLevel();
     }
 
+    // Warning: Se utiliza? Es codigo muerto, conviene eliminar.
     private void HandlePausePrevButtonPressed()
     {
         GameManager.Instance.TogglePause();
@@ -174,6 +176,7 @@ public class LevelUI : MonoBehaviour
     private void OnDestroy()
     {
         resumeButton.onClick.RemoveListener(HandleResumeButtonPressed);
+        // Error: en Awake se suscribio HandleMenuButtonPressed a 'menuButton', pero aca se intenta quitar de 'resumeButton';
         resumeButton.onClick.RemoveListener(HandleMenuButtonPressed);
         endGameMenuButton.onClick.RemoveListener(HandleMenuButtonPressed);
         prevLevelButton.onClick.RemoveListener(HandlePrevLevelPressed);

@@ -16,6 +16,7 @@ public class GameManager : MonoSingleton<GameManager>
     private int currentLevel = 0;
     private bool isPaused = false;
 
+    // Suggestion: estas claves de PlayerPrefs nunca cambian; deberian ser 'const string' (o static readonly) en vez de campos de instancia.
     private string wasGameOpenedBefore = "WasGameOpenedBefore";
     private string masterVolumeKey = "MasterVolume";
     private string sfxVolumeKey = "SfxVolume";
@@ -107,6 +108,7 @@ public class GameManager : MonoSingleton<GameManager>
 
     public void QuitGame()
     {
+        // Warning: la consigna (S3) pide ocultar el boton Exit en WebGL; aca Application.Quit() no tiene efecto en WebGL y el boton igual se muestra. Falta el #if !UNITY_WEBGL para ocultarlo.
         SaveConfig();
         Application.Quit();
 
@@ -150,6 +152,7 @@ public class GameManager : MonoSingleton<GameManager>
         }
     }
 
+    // Suggestion: hay codigo casi duplicado entre ChangeNextLevel y ChangePrevLevel; se podria unificar en un metodo ChangeLevel(int lvl).
     public void ChangePrevLevel()
     {
         if (!IsAtFirstLevel())

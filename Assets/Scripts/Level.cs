@@ -8,6 +8,7 @@ public class Level : MonoBehaviour
 
     [SerializeField] private LevelScriptable levelData;
 
+    // Suggestion: estos valores se sobreescriben siempre en Awake con los del LevelScriptable, es engañoso; inicializarlos en 0 o quitarlos.
     private float craneAngle = 60f;
     private float craneSwingSpeed = 2f;
     private int maxFloors = 10;
@@ -99,6 +100,7 @@ public class Level : MonoBehaviour
         }
         else
         {
+            // Warning: Random.Range(0, Length-1) con int excluye el ultimo indice; si el ultimo modelo NO esta reservado a proposito para el piso final, este nunca aparece durante el juego (posible bug).
             floorModulePrefabIndex = UnityEngine.Random.Range(0, floorModules.Length - 1);
         }
 
